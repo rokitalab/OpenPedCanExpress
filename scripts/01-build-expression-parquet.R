@@ -103,7 +103,10 @@ pedbrain_histologies <- read_tsv(
   file.path(source_dir, "ped-normal-brain-histologies.tsv"),
   show_col_types = FALSE
 ) %>%
-  filter(Kids_First_Biospecimen_ID != "7316-7585")  # Exclude known outlier
+  filter(Kids_First_Biospecimen_ID != "7316-7585") %>%  # Exclude known outlier
+  # EPN-adjacent normal cerebellum with predicted tumor infiltration (issue #12).
+  # The TPM matrix and the Parquet files use the SRR accession in sample_id.
+  filter(sample_id != "SRR26129084")
 
 # Evo-devo metadata
 evodevo_histologies <- read_tsv(

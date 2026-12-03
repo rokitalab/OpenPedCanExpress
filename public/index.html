@@ -633,13 +633,22 @@
         console.warn('Could not read manifest.json; loading the Parquet files without a revision:', e);
       }
 
+      // Samples removed after QC that are still in the published Parquet files. Filtering
+      // here drops them without rebuilding the data; scripts/01-build-expression-parquet.R
+      // drops them too, so the next release no longer contains them.
+      //   SRR26129084: Ped Normal Brain cerebellum (EPN-adjacent) with predicted tumor
+      //   infiltration (high MKI67/TOP2A/CDK1, no GABRA6/NEUROD1/CBLN1); see issue #12.
+      const EXCLUDED_SAMPLES = ['SRR26129084'];
+      const excludedList = EXCLUDED_SAMPLES.map((id) => `'${id}'`).join(', ');
+
       // Create a unified view by querying all partitions
-      let viewQuery = 'CREATE OR REPLACE VIEW expr_data AS ';
+      let viewQuery = 'CREATE OR REPLACE VIEW expr_data AS SELECT * FROM (';
       for (let i = 0; i < partitions.length; i++) {
         const fileUrl = `${S3_BUCKET_URL}/${partitions[i]}${revision}`;
         if (i > 0) viewQuery += ' UNION ALL ';
         viewQuery += `SELECT * FROM parquet_scan('${fileUrl}')`;
       }
+      viewQuery += `) WHERE sample_id NOT IN (${excludedList})`;
 
       await conn.query(viewQuery);
 
