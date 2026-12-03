@@ -55,7 +55,7 @@ Tumor cohorts (RNA-Seq, independent primary specimens only, one per participant 
 Normal control cohorts:
 - **GTEx** — adult normal tissues (all tissues, including brain), filtered to <40 years and to samples that passed QC
 - **Evo-devo** — developmental Forebrain, Hindbrain, Heart, Kidney, Liver, Ovary, and Testis (4 weeks post-conception through elderly)
-- **Pediatric normal brain** — non-neoplastic pediatric tissue (Cerebellum, Cortex, Pituitary, Pons)
+- **Pediatric normal brain** — non-neoplastic pediatric tissue (Cerebellum, Cortex, Pituitary, Pons); `SRR26129084` is excluded for predicted tumor infiltration ([#12](https://github.com/rokitalab/OpenPedCanExpress/issues/12))
 
 Plot groups:
 - **PBTA** — tumor histologies and plot groups from [TAPESTRY](https://tapestry.rokitalab.com)

@@ -1,11 +1,24 @@
 // OpenPedCanExpress release history (newest first).
-// Versions match the data folders on S3 (v1, v1.1.0, v1.2.0). NOTE: dates are provisional.
+// Versions match the data folders on S3 (v1, v1.1.0, v1.2.0). A patch release that changes
+// only the app (such as v1.2.1) keeps reading its minor release's data folder.
+// NOTE: dates are provisional.
 
 export const RELEASES = [
   {
+    version: "v1.2.1",
+    date: "2026-12-03",
+    current: true,
+    summary:
+      "A tumor-infiltrated pediatric normal brain sample is removed, and a `log10` option is added to the y-axis `Scale` menu. The expression data is unchanged from v1.2.0.",
+    changes: [
+      "Pediatric normal brain sample `SRR26129084` is removed. It is recorded as ependymoma-adjacent normal cerebellum, but its expression points to tumor infiltration: proliferation markers (`MKI67`, `TOP2A`, `CDK1`) are high and cerebellar markers (`GABRA6`, `NEUROD1`, `CBLN1`) are absent. Pediatric brain `Cerebellum` now has 2 samples (3 before), and pediatric brain has 6 samples in total ([#12](https://github.com/rokitalab/OpenPedCanExpress/issues/12)).",
+      "The y-axis `log2 scale` toggle is replaced by a `Scale` menu with `log2`, `log10`, and `linear` (raw TPM). `log2` is still the default, and exports use the scale shown on screen.",
+      "The app still reads the v1.2.0 data files and removes the sample as it loads them. The preprocessing script also drops it, so the next data release will not contain it.",
+    ],
+  },
+  {
     version: "v1.2.0",
     date: "2026-10-18",
-    current: true,
     summary:
       "`GTEx` and evo-devo controls now cover all tissues (not only brain), `PBTA` plot groups are updated to the current TAPESTRY groups, and neuroblastoma `MYCN` subtypes are updated.",
     changes: [

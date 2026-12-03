@@ -101,7 +101,7 @@
       <tr><th>Control</th><th>Description</th><th>Data access</th></tr>
       <tr><td>GTEx &lt;40</td><td>GTEx tissues (all, including brain regions), donors aged 20–39, samples that passed QC</td>
         <td><a href="https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000424.v11.p2" target="_blank" rel="noopener">dbGaP phs000424</a></td></tr>
-      <tr><td>Pediatric Brain</td><td>Non-neoplastic pediatric tissue: Cerebellum, Cortex, Pituitary, Pons</td>
+      <tr><td>Pediatric Brain</td><td>Non-neoplastic pediatric tissue: Cerebellum, Cortex, Pituitary, Pons. <code>SRR26129084</code> (cerebellum adjacent to ependymoma) is excluded because its expression points to tumor infiltration.</td>
         <td><a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1019377" target="_blank" rel="noopener">BioProject PRJNA1019377</a></td></tr>
       <tr><td>Evo-devo</td><td>Developmental Forebrain, Hindbrain, Heart, Kidney, Liver, Ovary, and Testis from 4 weeks post-conception through elderly</td>
         <td><a href="https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-6814" target="_blank" rel="noopener">ArrayExpress E-MTAB-6814</a></td></tr>
@@ -132,6 +132,7 @@
       <tr><th>Term</th><th>Meaning</th></tr>
       <tr><td>TPM</td><td>Transcripts per million, a within-sample normalized expression value</td></tr>
       <tr><td>log<sub>2</sub>(TPM + 1)</td><td>TPM on a log scale; the +1 keeps zero values defined</td></tr>
+      <tr><td>log<sub>10</sub>(TPM + 1)</td><td>The same on a base-10 scale, so each step on the axis is a 10-fold change</td></tr>
       <tr><td><code>PBTA</code></td><td>Pediatric Brain Tumor Atlas cohort</td></tr>
       <tr><td><code>TARGET</code></td><td>Therapeutically Applicable Research to Generate Effective Treatments</td></tr>
       <tr><td><code>GMKF</code></td><td>Gabriella Miller Kids First</td></tr>
